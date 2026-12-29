@@ -1,11 +1,11 @@
 ---
 layout: base.njk
 ---
-{% macro shot(s, preview) %}
+{% macro shot(s, preview, first) %}
 {%- if s.file | shotExists %}
-<figure><img src="shots/{{ s.file }}" alt="{{ s.alt }}" loading="lazy"><figcaption>{{ s.caption }}</figcaption></figure>
+<figure{% if s.wide %} class="wide"{% endif %}><div class="pic"{% if s.wide %}{% endif %}><img src="shots/{{ s.file }}" alt="{{ s.alt }}"{% if s.size %} width="{{ s.size[0] }}" height="{{ s.size[1] }}"{% endif %}{% if not first %} loading="lazy"{% endif %}></div><figcaption>{{ s.caption }}</figcaption></figure>
 {%- elif preview %}
-<figure><div class="empty px">Screenshot goes here<br>{{ s.file }}</div><figcaption>{{ s.caption }}</figcaption></figure>
+<figure{% if s.wide %} class="wide"{% endif %}><div class="empty px">Screenshot goes here<br>{{ s.file }}</div><figcaption>{{ s.caption }}</figcaption></figure>
 {%- endif %}
 {% endmacro %}
 <main class="wrap">
@@ -19,7 +19,7 @@ layout: base.njk
   <div class="scene one"><canvas id="scene" data-app="{{ page.fileSlug }}" role="img" aria-label="{{ picture }}"></canvas></div>
 </div>
 {% set shown = [] %}{% for s in shots %}{% if preview or (s.file | shotExists) %}{% set shown = (shown.push(s), shown) %}{% endif %}{% endfor %}
-{% if shown.length %}<section class="shots" aria-label="Screenshots">{% for s in shown %}{{ shot(s, preview) }}{% endfor %}</section>{% endif %}
+{% if shown.length %}<section class="shots" aria-label="Screenshots">{% for s in shown %}{{ shot(s, preview, loop.first) }}{% endfor %}</section>{% endif %}
 {{ content | safe }}
 {% set updates = collections.posts | about(product) %}
 {% if updates.length %}<section class="list">

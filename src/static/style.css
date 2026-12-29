@@ -75,9 +75,10 @@ main>.intro{align-items:center}
 .fact code{font:.88em ui-monospace,Menlo,Consolas,monospace}
 .after{margin-top:28px;max-width:64ch}
 .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px;padding-top:16px}
-.shots figure{margin:0}.shots figure:first-child:nth-last-child(odd){grid-column:1/-1}
-.shots img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.shots figure{margin:0}.shots .wide{grid-column:1/-1}
+.pic{border:1px solid var(--line);overflow-x:auto}.shots img{display:block;width:100%;height:auto}
 figcaption{margin-top:12px;color:var(--dim)}
 .empty{display:grid;place-content:center;text-align:center;aspect-ratio:16/10;border:2px dashed var(--line);color:var(--dim)}
 @media(max-width:720px){.fact,.shots{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.wide img{width:760px;max-width:none}}
 @media(max-width:1080px){.one{justify-self:start}}
