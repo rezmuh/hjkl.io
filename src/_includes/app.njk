@@ -11,7 +11,7 @@ layout: base.njk
 <main class="wrap">
 <div class="intro">
   <div>
-    <h1>{{ product }}</h1>
+    {% if wordmark %}<h1 class="mark"><picture><source srcset="{{ wordmark }}-dark.svg" media="(prefers-color-scheme:dark)"><img src="{{ wordmark }}.svg" alt="{{ product }}" width="216" height="72"></picture></h1>{% else %}<h1>{{ product }}</h1>{% endif %}
     <p class="lead">{{ lead }}</p>
     <p class="px">{{ status }}</p>
     {% if source %}<p class="links"><a href="{{ source }}">Source code</a></p>{% endif %}

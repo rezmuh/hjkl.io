@@ -4,9 +4,10 @@ permalink: inkeri.html
 root: ./
 product: Inkeri
 title: "Inkeri: a notes app for org-mode files"
-description: Inkeri keeps every note as a plain org file and syncs directly between your devices, without an account or a central server. Open source under MIT.
-lead: Inkeri is a notes app for org-mode files. You edit formatted text, and each note is kept as one plain org file.
-status: Experimental, no release yet
+description: Inkeri is a notes app for Mac, iPad and iPhone that keeps every note as a plain org file and syncs directly between your devices, without an account.
+lead: Inkeri is a notes app for org-mode files, for Mac, iPad and iPhone. You edit formatted text, and each note is kept as one plain org file.
+status: Experimental, on TestFlight only
+wordmark: brand/inkeri-wordmark
 source: https://github.com/theskilllab/inkeri
 picture: A pixel-art house shaped like an ink bottle, with a quill in its neck.
 shots:
@@ -21,8 +22,8 @@ shots:
     caption: A shared page while Jonas is typing.
   - file: inkeri-agenda.webp
     size: [1179, 970]
-    alt: The Inkeri agenda, with one overdue task and the first of the next 7 days
-    caption: The agenda collects dated tasks from every page.
+    alt: The Inkeri agenda on an iPhone, with one overdue task and the first of the next 7 days
+    caption: On an iPhone, the agenda collects dated tasks from every page.
   - file: inkeri-dark.webp
     wide: true
     size: [2240, 819]
@@ -34,24 +35,42 @@ structured:
   name: Inkeri
   url: https://hjkl.io/inkeri
   description: A notes app for org-mode files that syncs directly between your devices.
+  operatingSystem: macOS, iPadOS, iOS
   applicationCategory: ProductivityApplication
   license: https://github.com/theskilllab/inkeri/blob/HEAD/LICENSE
 ---
 <section class="list">
   <h2>What works today</h2>
   <ul>
-    <li class="fact"><h3>Editor</h3><div><p>A whole org file is one page you can scroll, with headings, TODO states, dates, folding and code blocks. Inkeri never rewrites text you didn’t touch, and it leaves anything it doesn’t know as you wrote it. You can open the file itself in the Source panel and edit it there.</p></div></li>
+    <li class="fact"><h3>Editor</h3><div><p>A whole org file is one page you can scroll, with headings, TODO states, dates, folding and code blocks. Move a line with Alt+Up and Alt+Down, or drag it by the grip on its left. You can also open the file itself in the Source panel and edit it there.</p></div></li>
     <li class="fact"><h3>Pages</h3><div><p>There is a journal page for each day, and ordinary pages in folders. You can search, link pages to each other, see dated headings in an agenda, and import or export everything as a zip of <code>.org</code> files.</p></div></li>
-    <li class="fact"><h3>Sync</h3><div><p>Scan a code once and every page follows to your other device. If you edit on both, or while offline, the changes merge.</p></div></li>
-    <li class="fact"><h3>Shared pages</h3><div><p>Give someone a code and you can both edit the page live. You see who else is there and where they are typing.</p></div></li>
-    <li class="fact"><h3>Always-on peer</h3><div><p>Devices only sync while they are online together. You can host a small service that stays on and passes changes along. It can’t read your notes.</p></div></li>
+    <li class="fact"><h3>Your devices</h3><div><p>Scan a QR code and check that both devices show the same six digits. After that, every page, journal day and folder follows. Devices on the same network find each other without the internet.</p></div></li>
+    <li class="fact"><h3>Shared pages</h3><div><p>Give someone a code and you can both edit the page. You see who is there and where they are typing. Live editing is new and still being worked on. Journal days can’t be shared, but you can copy one to an ordinary page.</p></div></li>
+  </ul>
+</section>
+<section class="list">
+  <h2>How sync works</h2>
+  <ul>
+    <li class="fact"><h3>Directly</h3><div><p>Devices connect to each other with <a href="https://iroh.computer">iroh</a>, and everything between them is encrypted. When they can’t connect directly, a public relay passes the encrypted data on. You can also run your own relay.</p></div></li>
+    <li class="fact"><h3>Merging</h3><div><p>Each note is an <a href="https://automerge.org">Automerge</a> document. If you edit the same note in two places, or while offline, the changes merge letter by letter.</p></div></li>
+    <li class="fact"><h3>When a device is off</h3><div><p>Devices only sync while they are online together. To cover the gaps, you can host a small Docker service that stays on. Notes are encrypted before they reach it, so it can’t read them.</p></div></li>
+  </ul>
+</section>
+<section class="list">
+  <h2>Coming soon</h2>
+  <ul>
+    <li class="fact"><h3>Sharing</h3><div><p>A window for managing who a page is shared with.</p></div></li>
+    <li class="fact"><h3>Tables</h3><div><p>Org tables in the editor.</p></div></li>
+    <li class="fact"><h3>Search and settings</h3><div><p>More options in both.</p></div></li>
+    <li class="fact"><h3>Assistant</h3><div><p>An AI assistant inside the app.</p></div></li>
   </ul>
 </section>
 <section class="list">
   <h2>Before you use it</h2>
   <ul>
     <li class="fact"><h3>It’s experimental</h3><div><p>Formats may change, so keep a copy of anything you care about. The encryption has not been independently reviewed.</p></div></li>
-    <li class="fact"><h3>No downloads yet</h3><div><p>The Mac and iPad apps are being tested through TestFlight. For now you can build Inkeri from source with the steps in the <a href="https://github.com/theskilllab/inkeri#readme">README</a>.</p></div></li>
-    <li class="fact"><h3>Removing a device</h3><div><p>There is no button for it yet, and no way to take back the access of a device you have paired.</p></div></li>
+    <li class="fact"><h3>Getting it</h3><div><p>The apps are only on TestFlight for now. You can also build Inkeri from source with the steps in the <a href="https://github.com/theskilllab/inkeri#readme">README</a>.</p></div></li>
+    <li class="fact"><h3>Share codes</h3><div><p>Anyone with the code to a page can read and edit it, and you can’t take a code back.</p></div></li>
+    <li class="fact"><h3>Lost devices</h3><div><p>There is no button to remove a paired device, and no way to cut off its access.</p></div></li>
   </ul>
 </section>
