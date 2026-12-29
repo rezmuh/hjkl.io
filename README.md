@@ -29,7 +29,7 @@ The first paragraph becomes the description in search results and link previews.
 
 ## App pages and screenshots
 
-`src/inkeri.njk` and `src/minus.njk` are the pages at `/inkeri` and `/minus`. Each lists its screenshots at the top, with a file name, a description for screen readers and a caption. Put the images in `src/static/shots` under those names. A missing screenshot shows as a marked box in `npm run dev` and is left out of the live site.
+`src/inkeri.njk` is the page at `/inkeri`. It lists its screenshots at the top, with a file name, a description for screen readers and a caption. Put the images in `src/static/shots` under those names. A missing screenshot shows as a marked box in `npm run dev` and is left out of the live site.
 
 ## Where things are
 
