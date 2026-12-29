@@ -63,20 +63,20 @@ function tree(x, h) {
   [[-5,-3,6,3],[-7,3,4,2],[1,2,4,2]].forEach(a => r(x+a[0],G-h+a[1],a[2],a[3],C.leaf));
 }
 let vw = 400, scale = 3, xs = [], picked = null, hover = null, seen = true, raf = 0, clock = 1.2, last = 0;
-const ids = ['hulahoop','inkeri','minus'];
+const ids = ['hulahoop','minus','inkeri'];
 function draw(t) {
   palette(); page.clearRect(0,0,vw,H);
   const [a,b,c] = xs, only = hover || picked;
   if (solo) {
     tree(15,38); tree(vw-14,46);
-    ({ hulahoop:() => tower(a,t), inkeri:() => bottle(b,t), minus:() => post(c) })[solo]();
+    ({ hulahoop:() => tower(a,t), minus:() => post(b), inkeri:() => bottle(c,t) })[solo]();
     r(0,G,vw,1,C.ground); for (let x = 6; x < vw; x += 14) r(x,G+4,6,1,C.grey);
     return;
   }
-  for (let y = -12; y <= 12; y++) { const w = Math.round(Math.sqrt(156-y*y)); r(c+46-w,26+y,w*2,1,C.disc); }
-  r(c+41,19,5,4,C.pit); r(c+49,28,4,3,C.pit); r(c+40,30,3,2,C.pit);
-  tree(a-4,34); tree(b-10,40); tree(c-9,32); tree(c+100,42);
-  [() => tower(a,t),() => bottle(b,t),() => post(c)].forEach((building,i) => {
+  for (let y = -12; y <= 12; y++) { const w = Math.round(Math.sqrt(156-y*y)); r(b+46-w,26+y,w*2,1,C.disc); }
+  r(b+41,19,5,4,C.pit); r(b+49,28,4,3,C.pit); r(b+40,30,3,2,C.pit);
+  tree(a-4,34); tree(b-10,40); tree(c-9,32); tree(c+90,42);
+  [() => tower(a,t),() => post(b),() => bottle(c,t)].forEach((building,i) => {
     ink.clearRect(0,0,vw,H); g = ink; building(); g = page;
     page.globalAlpha = only && only !== ids[i] ? .25 : 1; page.drawImage(layer,0,0); page.globalAlpha = 1;
   });
@@ -87,10 +87,10 @@ function run() { if (!raf && seen && !document.hidden && !calm.matches) raf = re
 function size() {
   const w = box.clientWidth; scale = w/MIN; vw = MIN;
   const x0 = 16, gap = 17;
-  xs = solo ? [43,35,29] : [x0,x0+64+gap,x0+144+gap*2];
+  xs = solo ? [43,29,35] : [x0,x0+64+gap,x0+156+gap*2];
   cv.width = layer.width = vw; cv.height = layer.height = H; cv.style.width = vw*scale+'px'; cv.style.height = H*scale+'px'; draw(clock); run();
 }
-const hit = e => { const x = (e.clientX-cv.getBoundingClientRect().left)/scale; return ids[xs.findIndex((s,i) => x > s && x < s+[64,80,92][i])] || null; };
+const hit = e => { const x = (e.clientX-cv.getBoundingClientRect().left)/scale; return ids[xs.findIndex((s,i) => x > s && x < s+[64,92,80][i])] || null; };
 const light = id => { if (id !== hover) { hover = id; cv.style.cursor = id ? 'pointer' : ''; draw(clock); } };
 if (!solo) { cv.onpointermove = e => e.pointerType === 'mouse' && light(hit(e)); cv.onpointerleave = () => light(null);
 cv.onclick = e => { const id = hit(e); if (!id) return; const p = document.querySelector(`#${id} .pick`); p.focus({ preventScroll:true }); p.closest('li').scrollIntoView({ block:'center', behavior:calm.matches ? 'auto' : 'smooth' }); }; }

@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 
 // In the order of the menu. The home page list and the street (scene.js) follow the same order.
-const APPS = ['Hulahoop', 'Inkeri', 'Minus'];
+const APPS = ['Hulahoop', 'Minus', 'Inkeri'];
 
 export default function (config) {
   config.addPassthroughCopy({ 'src/static': '/' });
