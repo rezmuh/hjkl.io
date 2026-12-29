@@ -4,6 +4,8 @@ permalink: sitemap.xml
 <?xml version="1.0" encoding="utf-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://hjkl.io/</loc></url>
+  <url><loc>https://hjkl.io/inkeri</loc></url>
+  <url><loc>https://hjkl.io/minus</loc></url>
 {%- for post in collections.posts %}
   <url><loc>{{ post.url | publicUrl }}</loc><lastmod>{{ post.date | isoDay }}</lastmod></url>
 {%- endfor %}

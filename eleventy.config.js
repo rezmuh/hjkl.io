@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+
 const APPS = ['Hulahoop', 'Minus', 'Inkeri'];
 
 export default function (config) {
@@ -9,6 +11,11 @@ export default function (config) {
   config.addPreprocessor('drafts', 'md', data => {
     if (data.draft && process.env.ELEVENTY_RUN_MODE === 'build') return false;
   });
+
+  // Screenshots live in src/static/shots. A missing one is a marked box in "npm run dev" and is left out of the live site.
+  config.addFilter('shotExists', file => existsSync(`src/static/shots/${file}`));
+  config.addGlobalData('preview', process.env.ELEVENTY_RUN_MODE !== 'build' || Boolean(process.env.PREVIEW));
+  config.addWatchTarget('src/static/shots');
 
   // Newest first. A post with a missing or misspelled app name stops the build.
   config.addCollection('posts', api => {
@@ -24,6 +31,7 @@ export default function (config) {
   config.addFilter('clean', url => url.replace(/\.html$/, ''));
   config.addFilter('publicUrl', url => 'https://hjkl.io' + url.replace(/\.html$/, ''));
   config.addFilter('json', data => JSON.stringify(data).replace(/</g, '\\u003c'));
+  config.addFilter('about', (posts, app) => posts.filter(p => p.data.app === app));
   config.addFilter('day', d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }));
   config.addFilter('isoDay', d => d.toISOString().slice(0, 10));
 

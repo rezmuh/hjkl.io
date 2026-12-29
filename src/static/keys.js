@@ -18,7 +18,9 @@ addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input,textarea,select')) return;
   if (Object.hasOwn(keys,e.key)) { e.preventDefault(); keys[e.key](); }
 });
-// Coming back from a post selects that post again.
+// Coming back from an app or a post selects it again.
 const from = location.hash && document.getElementById(location.hash.slice(1));
-if (from && rows.includes(from)) from.focus();
+const row = from && rows.find(r => r === from || from.contains(r) && from.matches('li'));
+// The browser clears focus when it jumps to the address's #part, so wait for that.
+if (row) addEventListener('load', () => requestAnimationFrame(() => row.focus({ preventScroll:true })));
 }

@@ -1,0 +1,48 @@
+---
+layout: app.njk
+permalink: inkeri.html
+root: ./
+product: Inkeri
+title: "Inkeri: a notes app for org-mode files"
+description: Inkeri keeps every note as a plain org file and syncs directly between your devices, without an account or a central server. Open source under MIT.
+lead: Inkeri is a notes app for org-mode files. You edit formatted text, and each note is kept as one plain org file.
+status: Experimental, no release yet
+source: https://github.com/theskilllab/inkeri
+picture: A pixel-art house shaped like an ink bottle, with a quill in its neck.
+shots:
+  - file: inkeri-editor.png
+    alt: The Inkeri editor showing a journal page
+    caption: A journal page in the editor.
+  - file: inkeri-source.png
+    alt: The Source panel in Inkeri, showing a note as an org file
+    caption: The same page as an org file, in the Source panel.
+  - file: inkeri-shared.png
+    alt: Two people editing a shared page in Inkeri
+    caption: A shared page, with someone else typing.
+structured:
+  "@context": https://schema.org
+  "@type": SoftwareApplication
+  name: Inkeri
+  url: https://hjkl.io/inkeri
+  description: A notes app for org-mode files that syncs directly between your devices.
+  applicationCategory: ProductivityApplication
+  license: https://github.com/theskilllab/inkeri/blob/HEAD/LICENSE
+---
+<section class="list">
+  <h2>What works today</h2>
+  <ul>
+    <li class="fact"><h3>Editor</h3><div><p>A whole org file is one page you can scroll, with headings, TODO states, dates, folding and code blocks. Inkeri never rewrites text you didn’t touch, and it leaves anything it doesn’t know as you wrote it. You can open the file itself in the Source panel and edit it there.</p></div></li>
+    <li class="fact"><h3>Pages</h3><div><p>There is a journal page for each day, and ordinary pages in folders. You can search, link pages to each other, see dated headings in an agenda, and import or export everything as a zip of <code>.org</code> files.</p></div></li>
+    <li class="fact"><h3>Sync</h3><div><p>Scan a code once and every page follows to your other device. If you edit on both, or while offline, the changes merge.</p></div></li>
+    <li class="fact"><h3>Shared pages</h3><div><p>Give someone a code and you can both edit the page live. You see who else is there and where they are typing.</p></div></li>
+    <li class="fact"><h3>Always-on peer</h3><div><p>Devices only sync while they are online together. You can host a small service that stays on and passes changes along. It can’t read your notes.</p></div></li>
+  </ul>
+</section>
+<section class="list">
+  <h2>Before you use it</h2>
+  <ul>
+    <li class="fact"><h3>It’s experimental</h3><div><p>Formats may change, so keep a copy of anything you care about. The encryption has not been independently reviewed.</p></div></li>
+    <li class="fact"><h3>No downloads yet</h3><div><p>The Mac and iPad apps are being tested through TestFlight. For now you can build Inkeri from source with the steps in the <a href="https://github.com/theskilllab/inkeri#readme">README</a>.</p></div></li>
+    <li class="fact"><h3>Removing a device</h3><div><p>There is no button for it yet, and no way to take back the access of a device you have paired.</p></div></li>
+  </ul>
+</section>

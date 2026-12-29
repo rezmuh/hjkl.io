@@ -1,0 +1,32 @@
+---
+layout: base.njk
+---
+{% macro shot(s, preview) %}
+{%- if s.file | shotExists %}
+<figure><img src="shots/{{ s.file }}" alt="{{ s.alt }}" loading="lazy"><figcaption>{{ s.caption }}</figcaption></figure>
+{%- elif preview %}
+<figure><div class="empty px">Screenshot goes here<br>{{ s.file }}</div><figcaption>{{ s.caption }}</figcaption></figure>
+{%- endif %}
+{% endmacro %}
+<main class="wrap">
+<div class="intro">
+  <div>
+    <h1>{{ product }}</h1>
+    <p class="lead">{{ lead }}</p>
+    <p class="px">{{ status }}</p>
+    {% if source %}<p class="links"><a href="{{ source }}">Source code</a></p>{% endif %}
+  </div>
+  <div class="scene one"><canvas id="scene" data-app="{{ page.fileSlug }}" role="img" aria-label="{{ picture }}"></canvas></div>
+</div>
+{% set shown = [] %}{% for s in shots %}{% if preview or (s.file | shotExists) %}{% set shown = (shown.push(s), shown) %}{% endif %}{% endfor %}
+{% if shown.length %}<section class="shots" aria-label="Screenshots">{% for s in shown %}{{ shot(s, preview) }}{% endfor %}</section>{% endif %}
+{{ content | safe }}
+{% set updates = collections.posts | about(product) %}
+{% if updates.length %}<section class="list">
+  <h2>Updates</h2>
+  <ul>
+    {% for post in updates %}<li class="post"><time class="px" datetime="{{ post.date | isoDay }}">{{ post.date | day }}</time><div><a href="{{ post.url | clean | replace("/", "", 1) }}">{{ post.data.title }}</a></div></li>
+    {% endfor %}
+  </ul>
+</section>{% endif %}
+</main>

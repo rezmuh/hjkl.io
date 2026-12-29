@@ -4,7 +4,8 @@ const cv = document.querySelector('#scene'), box = cv.parentElement, page = cv.g
 const layer = document.createElement('canvas'), ink = layer.getContext('2d');
 let g = page;    // where r() draws
 const calm = matchMedia('(prefers-reduced-motion:reduce)'), darkMq = matchMedia('(prefers-color-scheme:dark)');
-const G = 126, H = 134, MIN = 304;    // ground line, scene height, narrowest scene
+const solo = cv.dataset.app;    // an app's own page shows only its building
+const G = 126, H = 134, MIN = solo ? 150 : 304;    // ground line, scene height, narrowest scene
 const DAY = { near:'#e3e2de', leaf:'#d0cec9', trunk:'#bcbab4', ink:'#1c1b1a', face:'#f7f6f4', shade:'#dcdad5', pale:'#eae8e4', dark:'#a3a19b', deep:'#7f7d77', grey:'#c3c1bb',
   sign:'#1c1b1a', white:'#fcfcfb', glass:'#55534e', door:'#55534e', front:'#1c1b1a', back:'#a3a19b', disc:'#ecebe7', pit:'#dfddd8', ground:'#1c1b1a' };
 const NIGHT = { near:'#292826', leaf:'#383633', trunk:'#383633', ink:'#0a0a09', face:'#a8a69f', shade:'#7b7973', pale:'#cbc9c2', dark:'#4a4844', deep:'#383633', grey:'#66645f',
@@ -66,6 +67,12 @@ const ids = ['hulahoop','minus','inkeri'];
 function draw(t) {
   palette(); page.clearRect(0,0,vw,H);
   const [a,b,c] = xs, only = hover || picked;
+  if (solo) {
+    tree(15,38); tree(vw-14,46);
+    ({ hulahoop:() => tower(a,t), minus:() => post(b), inkeri:() => bottle(c,t) })[solo]();
+    r(0,G,vw,1,C.ground); for (let x = 6; x < vw; x += 14) r(x,G+4,6,1,C.grey);
+    return;
+  }
   for (let y = -12; y <= 12; y++) { const w = Math.round(Math.sqrt(156-y*y)); r(b+46-w,26+y,w*2,1,C.disc); }
   r(b+41,19,5,4,C.pit); r(b+49,28,4,3,C.pit); r(b+40,30,3,2,C.pit);
   tree(a-4,34); tree(b-10,40); tree(c-9,32); tree(c+90,42);
@@ -80,13 +87,13 @@ function run() { if (!raf && seen && !document.hidden && !calm.matches) raf = re
 function size() {
   const w = box.clientWidth; scale = w/MIN; vw = MIN;
   const x0 = 16, gap = 17;
-  xs = [x0,x0+64+gap,x0+156+gap*2];
+  xs = solo ? [43,29,35] : [x0,x0+64+gap,x0+156+gap*2];
   cv.width = layer.width = vw; cv.height = layer.height = H; cv.style.width = vw*scale+'px'; cv.style.height = H*scale+'px'; draw(clock); run();
 }
 const hit = e => { const x = (e.clientX-cv.getBoundingClientRect().left)/scale; return ids[xs.findIndex((s,i) => x > s && x < s+[64,92,80][i])] || null; };
 const light = id => { if (id !== hover) { hover = id; cv.style.cursor = id ? 'pointer' : ''; draw(clock); } };
-cv.onpointermove = e => e.pointerType === 'mouse' && light(hit(e)); cv.onpointerleave = () => light(null);
-cv.onclick = e => { const id = hit(e); if (!id) return; const p = document.querySelector(`#${id} .pick`); p.focus({ preventScroll:true }); p.closest('li').scrollIntoView({ block:'center', behavior:calm.matches ? 'auto' : 'smooth' }); };
+if (!solo) { cv.onpointermove = e => e.pointerType === 'mouse' && light(hit(e)); cv.onpointerleave = () => light(null);
+cv.onclick = e => { const id = hit(e); if (!id) return; const p = document.querySelector(`#${id} .pick`); p.focus({ preventScroll:true }); p.closest('li').scrollIntoView({ block:'center', behavior:calm.matches ? 'auto' : 'smooth' }); }; }
 const follow = () => { const id = document.activeElement.closest?.('.app')?.id || null; if (id !== picked) { picked = id; draw(clock); } };
 addEventListener('focusin',follow); addEventListener('focusout',() => setTimeout(follow));
 document.addEventListener('visibilitychange',run);

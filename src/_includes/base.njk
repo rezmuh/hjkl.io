@@ -28,16 +28,16 @@
 <link rel="stylesheet" href="{{ root }}style.css">
 </head>
 <body>
-<header class="wrap{% if not home %} read{% endif %}">
+<header class="wrap{% if not home and not product %} read{% endif %}">
   <a {% if not home %}data-back href="{{ root }}#{{ page.fileSlug }}"{% else %}href="./"{% endif %} aria-label="hjkl.io">{% include "logo.svg" %}</a>
   <nav><a href="{{ root }}#apps">Apps</a><a href="{{ root }}#blog">Blog</a><a href="https://github.com/theskilllab/">GitHub</a></nav>
 </header>
 {{ content | safe }}
-<footer class="wrap{% if not home %} read{% endif %}">
+<footer class="wrap{% if not home and not product %} read{% endif %}">
   <div class="keys px"><span><kbd>h</kbd>back</span><span><kbd>j</kbd>down</span><span><kbd>k</kbd>up</span>{% if home %}<span><kbd>l</kbd>open</span>{% endif %}</div>
   <a href="https://github.com/theskilllab/">github.com/theskilllab</a>
 </footer>
-{% if home %}<script src="scene.js"></script>
+{% if home or product %}<script src="scene.js"></script>
 {% endif %}<script src="{{ root }}keys.js"></script>
 </body>
 </html>
