@@ -20,6 +20,10 @@ export default function (config) {
     return posts;
   });
 
+  // GitHub Pages serves blog/name.html at /blog/name, so links leave out the .html.
+  config.addFilter('clean', url => url.replace(/\.html$/, ''));
+  config.addFilter('publicUrl', url => 'https://hjkl.io' + url.replace(/\.html$/, ''));
+  config.addFilter('json', data => JSON.stringify(data).replace(/</g, '\\u003c'));
   config.addFilter('day', d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }));
   config.addFilter('isoDay', d => d.toISOString().slice(0, 10));
 

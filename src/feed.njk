@@ -1,0 +1,21 @@
+---
+permalink: feed.xml
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>hjkl.io updates</title>
+  <id>https://hjkl.io/</id>
+  <link href="https://hjkl.io/"/>
+  <link rel="self" href="https://hjkl.io/feed.xml"/>
+  <author><name>hjkl.io</name></author>
+  <updated>{% if collections.posts[0] %}{{ collections.posts[0].date | isoDay }}{% else %}2026-12-29{% endif %}T00:00:00Z</updated>
+{%- for post in collections.posts %}
+  <entry>
+    <title>{{ post.data.app }}: {{ post.data.title }}</title>
+    <id>{{ post.url | publicUrl }}</id>
+    <link href="{{ post.url | publicUrl }}"/>
+    <updated>{{ post.date | isoDay }}T00:00:00Z</updated>
+    <summary>{{ post.data.description }}</summary>
+  </entry>
+{%- endfor %}
+</feed>
