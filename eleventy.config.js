@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs';
 
-const APPS = ['Hulahoop', 'Minus', 'Inkeri'];
+// In the order of the menu. The home page list and the street (scene.js) follow the same order.
+const APPS = ['Hulahoop', 'Inkeri', 'Minus'];
 
 export default function (config) {
   config.addPassthroughCopy({ 'src/static': '/' });
@@ -14,6 +15,7 @@ export default function (config) {
 
   // Screenshots live in src/static/shots. A missing one is a marked box in "npm run dev" and is left out of the live site.
   config.addFilter('shotExists', file => existsSync(`src/static/shots/${file}`));
+  config.addGlobalData('apps', APPS);
   config.addGlobalData('preview', process.env.ELEVENTY_RUN_MODE !== 'build' || Boolean(process.env.PREVIEW));
   config.addWatchTarget('src/static/shots');
 

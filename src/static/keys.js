@@ -18,9 +18,20 @@ addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input,textarea,select')) return;
   if (Object.hasOwn(keys,e.key)) { e.preventDefault(); keys[e.key](); }
 });
-// Coming back from an app or a post selects it again.
-const from = location.hash && document.getElementById(location.hash.slice(1));
-const row = from && rows.find(r => r === from || from.contains(r) && from.matches('li'));
+// An address such as #inkeri selects that app: from the menu, or when coming back from its page or a post.
+const select = hash => {
+  const part = hash.length > 1 && document.getElementById(hash.slice(1));
+  if (!part) return false;
+  const row = rows.find(r => r === part || part.matches('li') && part.contains(r));
+  if (row) row.focus({ preventScroll:true });
+  (row ? row.closest('li') : part).scrollIntoView({ block:row ? 'center' : 'start', behavior:calm.matches ? 'auto' : 'smooth' });
+  return true;
+};
 // The browser clears focus when it jumps to the address's #part, so wait for that.
-if (row) addEventListener('load', () => requestAnimationFrame(() => row.focus({ preventScroll:true })));
+addEventListener('load', () => requestAnimationFrame(() => select(location.hash)));
+addEventListener('popstate', () => requestAnimationFrame(() => select(location.hash)));
+for (const a of document.querySelectorAll('nav a')) a.addEventListener('click', e => {
+  if (!rows.length || e.metaKey || e.ctrlKey || e.shiftKey || !select(a.hash)) return;
+  e.preventDefault(); history.pushState(null,'',a.hash);
+});
 }
