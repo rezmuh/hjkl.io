@@ -39,5 +39,6 @@
 </footer>
 {% if home or product %}<script src="{{ root }}{{ "scene.js" | fresh }}"></script>
 {% endif %}<script src="{{ root }}{{ "keys.js" | fresh }}"></script>
-</body>
+{% if not preview %}<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5562c554ee084bc9a2eb25c738270355"}'></script><!-- End Cloudflare Web Analytics -->
+{% endif %}</body>
 </html>
