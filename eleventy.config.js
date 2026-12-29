@@ -1,4 +1,5 @@
-import { existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
 
 // In the order of the menu. The home page list and the street (scene.js) follow the same order.
 const APPS = ['Hulahoop', 'Minus', 'Inkeri'];
@@ -28,6 +29,12 @@ export default function (config) {
     }
     return posts;
   });
+
+  // Browsers may keep an old copy of a file for hours. A new address for each change stops a new page from using old styles or scripts.
+  config.addFilter('fresh', file => `${file}?v=${createHash('sha256').update(readFileSync(`src/static/${file}`)).digest('hex').slice(0, 8)}`);
+
+  // Pages whose address ends in a slash get a redirect to the real one (slash.njk).
+  config.addCollection('slashless', api => api.getAll().filter(p => p.url?.endsWith('.html') && p.url !== '/404.html'));
 
   // GitHub Pages serves blog/name.html at /blog/name, so links leave out the .html.
   config.addFilter('clean', url => url.replace(/\.html$/, ''));
