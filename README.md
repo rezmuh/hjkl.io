@@ -1,0 +1,37 @@
+# hjkl.io
+
+The site is built with [Eleventy](https://www.11ty.dev). You need Node.js 18 or newer.
+
+```bash
+npm install
+npm run dev      # http://localhost:8080, updates as you save, shows drafts
+npm run build    # writes the finished site to _site/
+```
+
+## Posts
+
+Each post is a Markdown file in `src/blog`:
+
+```markdown
+---
+title: Inkeri is on TestFlight
+date: 2027-01-15
+app: Inkeri
+draft: true
+---
+
+The post goes here.
+```
+
+`app` must be one of the names at the top of `eleventy.config.js`. Remove `draft: true` when the post is ready.
+
+## Where things are
+
+- `src/index.njk`: the home page, with the text for each app
+- `src/blog/`: posts and their pictures
+- `src/_includes/`: the page frame and the post layout
+- `src/static/`: styles, fonts, the pixel street (`scene.js`) and the h j k l keys (`keys.js`)
+
+## Publishing
+
+Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/pages.yml`). In the repository's settings, under Pages, the source must be "GitHub Actions".

@@ -1,0 +1,31 @@
+{%- set home = page.url == "/" -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }}{% if not home %} | hjkl.io{% endif %}</title>
+<meta name="description" content="{{ description or (app + " update: " + title) }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description or (app + " update") }}">
+<meta property="og:type" content="{{ "website" if home else "article" }}">
+<meta property="og:url" content="https://hjkl.io{{ page.url }}">
+<meta property="og:image" content="https://hjkl.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ root }}style.css">
+</head>
+<body>
+<header class="wrap{% if not home %} read{% endif %}">
+  <a {% if not home %}data-back href="../index.html#{{ page.fileSlug }}"{% else %}href="./"{% endif %} aria-label="hjkl.io">{% include "logo.svg" %}</a>
+  <nav><a href="{{ root }}index.html#apps">Apps</a><a href="{{ root }}index.html#blog">Blog</a><a href="https://github.com/theskilllab/">GitHub</a></nav>
+</header>
+{{ content | safe }}
+<footer class="wrap{% if not home %} read{% endif %}">
+  <div class="keys px"><span><kbd>h</kbd>back</span><span><kbd>j</kbd>down</span><span><kbd>k</kbd>up</span>{% if home %}<span><kbd>l</kbd>open</span>{% endif %}</div>
+  <a href="https://github.com/theskilllab/">github.com/theskilllab</a>
+</footer>
+{% if home %}<script src="scene.js"></script>
+{% endif %}<script src="{{ root }}keys.js"></script>
+</body>
+</html>

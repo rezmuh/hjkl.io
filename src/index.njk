@@ -1,0 +1,53 @@
+---
+layout: base.njk
+title: hjkl.io
+description: "Hulahoop, Minus and Inkeri: apps you run yourself."
+root: ""
+---
+<div class="intro wrap">
+  <div>
+  <h1>Apps you run yourself</h1>
+  <p>A workspace for coding agents, a mail app and a notes app. They keep your work on your own machines, and the code is open or will be.</p>
+  </div>
+  <div class="scene"><canvas id="scene" role="img" aria-label="A pixel-art street in greys: a tower with a hoop around it for Hulahoop, a post office shaped like an envelope for Minus, and a house shaped like an ink bottle for Inkeri."></canvas></div>
+</div>
+
+<main class="wrap">
+<section class="list" id="apps">
+  <h2>Apps</h2>
+  <ul>
+    <li class="app" id="hulahoop">
+      <div><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M5 0h6v1h-6zM3 1h3v1h-3zM7 1h6v1h-6zM2 2h2v1h-2zM6 2h8v1h-8zM1 3h2v1h-2zM4 3h2v1h-2zM10 3h5v1h-5zM1 4h1v1h-1zM3 4h1v1h-1zM12 4h3v1h-3zM0 5h2v1h-2zM3 5h1v1h-1zM12 5h4v1h-4zM0 6h1v1h-1zM2 6h1v1h-1zM13 6h3v1h-3zM0 7h3v1h-3zM13 7h3v1h-3zM0 8h3v1h-3zM13 8h3v1h-3zM0 9h3v1h-3zM13 9h3v1h-3zM0 10h4v1h-4zM12 10h4v1h-4zM1 11h3v1h-3zM12 11h3v1h-3zM1 12h5v1h-5zM10 12h5v1h-5zM2 13h12v1h-12zM3 14h10v1h-10zM5 15h6v1h-6z"/></svg><h3><a class="pick" href="https://hulahoop.dev">Hulahoop</a></h3><p class="px">Early work</p></div>
+      <div>
+        <p>Runs coding agents through a workflow that you write down. You file a task, agents plan it, build it and review it, and the result reaches you as a pull request. It runs on your own machine, with a desktop app for the Mac.</p>
+        <p class="links"><a href="https://hulahoop.dev">hulahoop.dev</a><a href="https://github.com/theskilllab/hulahoop">Source code</a></p>
+      </div>
+    </li>
+    <li class="app" id="minus">
+      <div><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M0 2h16v1h-16zM0 3h2v1h-2zM14 3h2v1h-2zM0 4h1v1h-1zM2 4h1v1h-1zM13 4h1v1h-1zM15 4h1v1h-1zM0 5h1v1h-1zM3 5h1v1h-1zM12 5h1v1h-1zM15 5h1v1h-1zM0 6h1v1h-1zM4 6h1v1h-1zM11 6h1v1h-1zM15 6h1v1h-1zM0 7h1v1h-1zM5 7h6v1h-6zM15 7h1v1h-1zM0 8h1v1h-1zM15 8h1v1h-1zM0 9h1v1h-1zM5 9h6v1h-6zM15 9h1v1h-1zM0 10h1v1h-1zM5 10h6v1h-6zM15 10h1v1h-1zM0 11h1v1h-1zM15 11h1v1h-1zM0 12h1v1h-1zM15 12h1v1h-1zM0 13h16v1h-16z"/></svg><h3 class="pick" tabindex="0">Minus</h3><p class="px">Not open source yet</p></div>
+      <div>
+        <p>A fast, keyboard-first mail app for Gmail on iPhone, iPad and Mac, built around getting to an empty inbox. Archive, snooze, label and reply with single keys or swipes, with all your accounts in one list.</p>
+        <p>You choose where your mail lives: only on your device, on a server you run yourself, or on Minus Sync, which runs that server for you. The mail it stores is encrypted with a key only you hold. The app will be free and open source.</p>
+      </div>
+    </li>
+    <li class="app" id="inkeri">
+      <div><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M5 1h6v1h-6zM5 2h6v1h-6zM6 3h1v1h-1zM9 3h1v1h-1zM4 4h8v1h-8zM3 5h1v1h-1zM12 5h1v1h-1zM2 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM13 7h1v1h-1zM2 8h1v1h-1zM13 8h1v1h-1zM2 9h12v1h-12zM2 10h2v1h-2zM5 10h9v1h-9zM2 11h2v1h-2zM5 11h9v1h-9zM2 12h2v1h-2zM5 12h9v1h-9zM2 13h12v1h-12zM3 14h10v1h-10z"/></svg><h3><a class="pick" href="https://github.com/theskilllab/inkeri">Inkeri</a></h3><p class="px">Experimental, no release yet</p></div>
+      <div>
+        <p>A notes app for org-mode files. You edit formatted text, and underneath, every note is one plain org file you can view at any time. Notes sync directly between your devices, with no account and no central server, and you can edit a page together with someone else.</p>
+        <p class="links"><a href="https://github.com/theskilllab/inkeri">Source code</a></p>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<section class="list" id="blog">
+  <h2>Blog</h2>
+  <ul>
+    {% for post in collections.posts %}
+    <li class="post"><span class="px">{{ post.data.app }}</span><div><a class="pick" id="{{ post.page.fileSlug }}" href="{{ post.url | replace("/", "", 1) }}">{{ post.data.title }}</a><time datetime="{{ post.date | isoDay }}">{{ post.date | day }}</time></div></li>
+    {% else %}
+    <li class="post"><span class="px">No posts yet</span></li>
+    {% endfor %}
+  </ul>
+</section>
+</main>

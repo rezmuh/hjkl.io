@@ -1,0 +1,31 @@
+const APPS = ['Hulahoop', 'Minus', 'Inkeri'];
+
+export default function (config) {
+  config.addPassthroughCopy({ 'src/static': '/' });
+  config.addPassthroughCopy('src/blog/**/*.{png,jpg,jpeg,gif,webp,svg,mp4}');
+  config.addWatchTarget('src/static');
+
+  // Posts marked "draft: true" show up in "npm run dev" and are left out of "npm run build".
+  config.addPreprocessor('drafts', 'md', data => {
+    if (data.draft && process.env.ELEVENTY_RUN_MODE === 'build') return false;
+  });
+
+  // Newest first. A post with a missing or misspelled app name stops the build.
+  config.addCollection('posts', api => {
+    const posts = api.getFilteredByGlob('src/blog/*.md').reverse();
+    for (const p of posts) {
+      if (!p.data.title) throw new Error(`${p.inputPath}: add a title`);
+      if (!APPS.includes(p.data.app)) throw new Error(`${p.inputPath}: app must be one of ${APPS.join(', ')}`);
+    }
+    return posts;
+  });
+
+  config.addFilter('day', d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }));
+  config.addFilter('isoDay', d => d.toISOString().slice(0, 10));
+
+  return {
+    dir: { input: 'src', output: '_site' },
+    // Posts are plain Markdown, so code samples may contain {{ }} safely.
+    markdownTemplateEngine: false,
+  };
+}
