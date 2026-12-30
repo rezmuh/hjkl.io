@@ -20,5 +20,5 @@ Add `draft: true` at the top while you're still writing. Drafts show up on your 
 Put pictures next to the post in `src/blog` and link them by file name. Code blocks scroll sideways when a line is too long for the screen.
 
 ```
-nix run github:theskilllab/hulahoop
+nix run github:hjkl-io/hulahoop
 ```
