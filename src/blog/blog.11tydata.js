@@ -19,7 +19,7 @@ export default {
       headline: data.title,
       datePublished: data.page.date?.toISOString().slice(0, 10),
       url: `https://hjkl.io/blog/${data.page.fileSlug}`,
-      about: { '@type': 'SoftwareApplication', name: data.app },
+      about: (data.app === 'All apps' ? data.apps : [data.app]).map(name => ({ '@type': 'SoftwareApplication', name })),
       author: SITE,
       publisher: SITE,
     }),

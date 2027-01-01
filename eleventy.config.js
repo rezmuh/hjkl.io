@@ -3,6 +3,8 @@ import { existsSync, readFileSync } from 'node:fs';
 
 // In the order of the menu. The home page list and the street (scene.js) follow the same order.
 const APPS = ['Hulahoop', 'Minus', 'Inkeri'];
+// A post about every app. It shows up under Updates on each app's page too.
+const ALL = 'All apps';
 
 export default function (config) {
   config.addPassthroughCopy({ 'src/static': '/' });
@@ -25,7 +27,7 @@ export default function (config) {
     const posts = api.getFilteredByGlob('src/blog/*.md').reverse();
     for (const p of posts) {
       if (!p.data.title) throw new Error(`${p.inputPath}: add a title`);
-      if (!APPS.includes(p.data.app)) throw new Error(`${p.inputPath}: app must be one of ${APPS.join(', ')}`);
+      if (![...APPS, ALL].includes(p.data.app)) throw new Error(`${p.inputPath}: app must be one of ${[...APPS, ALL].join(', ')}`);
     }
     return posts;
   });
@@ -40,7 +42,7 @@ export default function (config) {
   config.addFilter('clean', url => url.replace(/\.html$/, ''));
   config.addFilter('publicUrl', url => 'https://hjkl.io' + url.replace(/\.html$/, ''));
   config.addFilter('json', data => JSON.stringify(data).replace(/</g, '\\u003c'));
-  config.addFilter('about', (posts, app) => posts.filter(p => p.data.app === app));
+  config.addFilter('about', (posts, app) => posts.filter(p => p.data.app === app || p.data.app === ALL));
   config.addFilter('day', d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }));
   config.addFilter('isoDay', d => d.toISOString().slice(0, 10));
 

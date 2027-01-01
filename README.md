@@ -23,7 +23,7 @@ draft: true
 The post goes here.
 ```
 
-`app` must be one of the names at the top of `eleventy.config.js`. Remove `draft: true` when the post is ready.
+`app` must be one of the names at the top of `eleventy.config.js`, or `All apps`. Remove `draft: true` when the post is ready.
 
 The first paragraph becomes the description in search results and link previews. Add a `description:` line at the top to write a different one. The sitemap and the feed (`/feed.xml`) update by themselves.
 
